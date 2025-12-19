@@ -1,0 +1,95 @@
+<div class="form-container">
+  <div class="form-card">
+    <header class="form-header">
+      <h1>{{ isEditMode ? '✏️ Modifier la tâche' : '➕ Nouvelle tâche' }}</h1>
+      <p>{{ isEditMode ? 'Modifiez les informations de votre tâche' : 'Ajoutez une nouvelle tâche à votre liste' }}</p>
+    </header>
+
+    <form [formGroup]="taskForm" (ngSubmit)="onSubmit()" class="task-form">
+      <!-- Titre -->
+      <div class="form-group">
+        <label for="title">Titre <span class="required">*</span></label>
+        <input
+          type="text"
+          id="title"
+          formControlName="title"
+          placeholder="Ex: Terminer le rapport"
+          [class.invalid]="f['title'].invalid && f['title'].touched"
+        />
+        <div class="error-message" *ngIf="f['title'].invalid && f['title'].touched">
+          <span *ngIf="f['title'].errors?.['required']">Le titre est requis</span>
+          <span *ngIf="f['title'].errors?.['minlength']">Minimum 3 caractères</span>
+          <span *ngIf="f['title'].errors?.['maxlength']">Maximum 100 caractères</span>
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div class="form-group">
+        <label for="description">Description <span class="required">*</span></label>
+        <textarea
+          id="description"
+          formControlName="description"
+          placeholder="Décrivez votre tâche en détail..."
+          rows="4"
+          [class.invalid]="f['description'].invalid && f['description'].touched"
+        ></textarea>
+        <div class="error-message" *ngIf="f['description'].invalid && f['description'].touched">
+          <span *ngIf="f['description'].errors?.['required']">La description est requise</span>
+          <span *ngIf="f['description'].errors?.['minlength']">Minimum 10 caractères</span>
+          <span *ngIf="f['description'].errors?.['maxlength']">Maximum 500 caractères</span>
+        </div>
+        <div class="char-count">
+          {{ f['description'].value?.length || 0 }} / 500
+        </div>
+      </div>
+
+      <!-- Priorité et Date sur la même ligne -->
+      <div class="form-row">
+        <!-- Priorité -->
+        <div class="form-group">
+          <label for="priority">Priorité <span class="required">*</span></label>
+          <select
+            id="priority"
+            formControlName="priority"
+            [class.invalid]="f['priority'].invalid && f['priority'].touched"
+          >
+            <option *ngFor="let p of priorities" [value]="p.value">{{ p.label }}</option>
+          </select>
+          <div class="priority-indicator">
+            <span 
+              class="priority-dot"
+              [class.low]="f['priority'].value <= 2"
+              [class.medium]="f['priority'].value === 3"
+              [class.high]="f['priority'].value >= 4"
+            ></span>
+            {{ f['priority'].value >= 4 ? 'Haute priorité' : f['priority'].value >= 2 ? 'Priorité normale' : 'Basse priorité' }}
+          </div>
+        </div>
+
+        <!-- Date d'échéance -->
+        <div class="form-group">
+          <label for="dueDate">Date d'échéance <span class="required">*</span></label>
+          <input
+            type="date"
+            id="dueDate"
+            formControlName="dueDate"
+            [class.invalid]="f['dueDate'].invalid && f['dueDate'].touched"
+          />
+          <div class="error-message" *ngIf="f['dueDate'].invalid && f['dueDate'].touched">
+            <span *ngIf="f['dueDate'].errors?.['required']">La date est requise</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Boutons d'action -->
+      <div class="form-actions">
+        <button type="button" class="btn-cancel" (click)="onCancel()">
+          Annuler
+        </button>
+        <button type="submit" class="btn-submit" [disabled]="taskForm.invalid">
+          {{ isEditMode ? 'Enregistrer' : 'Ajouter la tâche' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

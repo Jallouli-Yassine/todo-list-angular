@@ -1,0 +1,96 @@
+<div class="task-list-container">
+  <header class="list-header">
+    <div class="header-content">
+      <h1>📋 Mes Tâches</h1>
+      <p class="user-info">Connecté en tant que: <strong>{{ userEmail }}</strong></p>
+    </div>
+    <button class="btn-add" (click)="onAddTask()">
+      ➕ Nouvelle tâche
+    </button>
+  </header>
+
+  <!-- Filtres -->
+  <div class="filters">
+    <button 
+      [class.active]="filterMode === 'all'"
+      (click)="filterMode = 'all'">
+      Toutes
+    </button>
+    <button 
+      [class.active]="filterMode === 'pending'"
+      (click)="filterMode = 'pending'">
+      En cours
+    </button>
+    <button 
+      [class.active]="filterMode === 'completed'"
+      (click)="filterMode = 'completed'">
+      Terminées
+    </button>
+  </div>
+
+  <!-- Liste des tâches -->
+  <div class="tasks-grid" *ngIf="getFilteredTasks() | async as tasks">
+    <!-- Message si aucune tâche -->
+    <div class="empty-state" *ngIf="tasks.length === 0">
+      <span class="empty-icon">📝</span>
+      <h3>Aucune tâche</h3>
+      <p *ngIf="filterMode === 'all'">Commencez par ajouter votre première tâche !</p>
+      <p *ngIf="filterMode === 'pending'">Aucune tâche en cours</p>
+      <p *ngIf="filterMode === 'completed'">Aucune tâche terminée</p>
+    </div>
+
+    <!-- Cartes de tâches -->
+    <div 
+      class="task-card" 
+      *ngFor="let task of tasks"
+      [class.completed]="task.completed"
+      [class.overdue]="isOverdue(task.dueDate) && !task.completed">
+      
+      <!-- Checkbox pour marquer comme complété -->
+      <div class="task-check">
+        <input 
+          type="checkbox" 
+          [checked]="task.completed"
+          (change)="onToggleComplete(task.id)"
+          id="task-{{task.id}}"
+        />
+        <label for="task-{{task.id}}"></label>
+      </div>
+
+      <!-- Contenu de la tâche -->
+      <div class="task-content">
+        <h3 class="task-title">{{ task.title }}</h3>
+        <p class="task-description">{{ task.description }}</p>
+        
+        <div class="task-meta">
+          <span class="priority-badge" [ngClass]="getPriorityClass(task.priority)">
+            {{ getPriorityLabel(task.priority) }}
+          </span>
+          <span class="due-date" [class.overdue]="isOverdue(task.dueDate) && !task.completed">
+            📅 {{ task.dueDate | date:'dd/MM/yyyy' }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="task-actions">
+        <button 
+          class="btn-toggle" 
+          [class.completed]="task.completed"
+          (click)="onToggleComplete(task.id)" 
+          [title]="task.completed ? 'Marquer en cours' : 'Marquer terminée'">
+          {{ task.completed ? '↩️' : '✅' }}
+        </button>
+        <button class="btn-edit" (click)="onEditTask(task.id)" title="Modifier">
+          ✏️
+        </button>
+        <button class="btn-delete" (click)="onDeleteTask(task.id)" title="Supprimer">
+          🗑️
+        </button>
+      </div>
+
+      <!-- Badge statut -->
+      <div class="status-badge" *ngIf="task.completed">✅ Terminée</div>
+    </div>
+  </div>
+</div>

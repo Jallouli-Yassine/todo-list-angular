@@ -1,0 +1,15 @@
+<nav class="navbar" *ngIf="isAuthenticated$ | async">
+  <div class="nav-brand">
+    <span class="logo">📝</span>
+    <span class="brand-name">Task Manager</span>
+  </div>
+  
+  <div class="nav-user">
+    <span class="user-email" *ngIf="userEmail$ | async as email">
+      👤 {{ email }}
+    </span>
+    <button class="btn-logout" (click)="onLogout()">
+      🚪 Déconnexion
+    </button>
+  </div>
+</nav>

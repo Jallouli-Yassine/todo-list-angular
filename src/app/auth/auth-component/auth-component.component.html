@@ -1,0 +1,34 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="auth-header">
+      <h1>📝 Task Manager</h1>
+      <p>Connectez-vous pour gérer vos tâches</p>
+    </div>
+    
+    <form [formGroup]="loginForm" (ngSubmit)="onLogin()" class="auth-form">
+      <div class="form-group">
+        <label for="email">Adresse email</label>
+        <input
+          type="email"
+          id="email"
+          formControlName="email"
+          placeholder="votre@email.com"
+          [class.invalid]="f['email'].invalid && f['email'].touched"
+        />
+        <!-- Messages d'erreur de validation -->
+        <div class="error-message" *ngIf="f['email'].invalid && f['email'].touched">
+          <span *ngIf="f['email'].errors?.['required']">L'email est requis</span>
+          <span *ngIf="f['email'].errors?.['email']">Format d'email invalide</span>
+        </div>
+      </div>
+      
+      <button type="submit" [disabled]="loginForm.invalid" class="btn-login">
+        Se connecter
+      </button>
+    </form>
+    
+    <div class="auth-footer">
+      <p>💡 Entrez simplement votre email pour commencer</p>
+    </div>
+  </div>
+</div>

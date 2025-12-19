@@ -1,0 +1,16 @@
+.footer {
+  background: #333;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: auto;
+}
+
+.footer p {
+  margin: 5px 0;
+}
+
+.footer .copyright {
+  font-size: 0.85rem;
+  color: #aaa;
+}
